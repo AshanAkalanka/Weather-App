@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+    height: 100%;
+    background: #000;
+    color: #fff;
+}
+
+/* Hide scrollbar track in all browsers */
+* {
+    scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}
+
+/* ── Page transition: fade + slide up ── */
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-enter {
+    animation: pageEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    background: #000;
+    min-height: 100vh;
+}
+
+/* ── Top progress bar (navigation indicator) ── */
+@keyframes progressBar {
+    0% {
+        width: 0%;
+        opacity: 1;
+    }
+
+    70% {
+        width: 85%;
+        opacity: 1;
+    }
+
+    100% {
+        width: 100%;
+        opacity: 0;
+    }
+}
+
+.nav-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #6366f1, #38bdf8);
+    animation: progressBar 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    z-index: 9999;
+    border-radius: 0 2px 2px 0;
+}
+
+/* ── Initial page load fade in ── */
+@keyframes shimmerIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+#root {
+    animation: shimmerIn 0.35s ease both;
+}
+
+/* ════════════════════════════════════════
+   DYNAMIC ANIMATION KEYFRAMES
+   ════════════════════════════════════════ */
+
+/* Generic fade + slide up — used with staggered delays */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scale + fade in for card containers */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Hero heading — bigger slide from below */
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(36px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Weather icon gentle float */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Temperature number pop */
+@keyframes tempPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    60% {
+        transform: scale(1.06);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Suggestion dropdown slide down */
+@keyframes fadeSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SVG chart line draw-on */
+@keyframes svgDraw {
+    from {
+        stroke-dashoffset: var(--dash-total, 2000);
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Stat card subtle glow pulse on appear */
+@keyframes statReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.01);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ════════════════════════════════════════
+   ANIMATION UTILITY CLASSES
+   ════════════════════════════════════════ */
+
+.animate-fadeSlideUp {
+    animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-scaleIn {
+    animation: scaleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-heroFadeIn {
+    animation: heroFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float {
+    animation: float 3.5s ease-in-out infinite;
+}
+
+.animate-tempPop {
+    animation: tempPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fadeSlideDown {
+    animation: fadeSlideDown 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-statReveal {
+    animation: statReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-svgDraw {
+    animation: svgDraw 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

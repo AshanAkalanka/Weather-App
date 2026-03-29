@@ -1,0 +1,12 @@
+.idea/
+
+# Backend
+backend/node_modules/
+backend/.env
+backend/*.local
+backend/logs/
+backend/*.log
+
+# Frontend build artifacts
+frontend/dist/
+frontend/dist-ssr/
