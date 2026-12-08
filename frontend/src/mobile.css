@@ -1,0 +1,281 @@
+/* Phone and small-tablet refinements. Desktop rules remain in the existing stylesheets. */
+@media (max-width: 768px) {
+    :root { --mobile-header-space: calc(84px + env(safe-area-inset-top, 0px)); }
+    html { scroll-padding-top: var(--mobile-header-space); }
+    .app-shell { min-height: 100svh; }
+    .app-shell .app-content { min-width: 0; padding-top: var(--mobile-header-space); }
+    .app-shell .page-layout { min-width: 0; padding-inline: 16px; }
+    .app-shell :is(input, textarea, select) { font-size: 16px; }
+
+    /* A compact pill with a labelled navigation dropdown on phones. */
+    .pill-navbar-wrapper { top: calc(8px + env(safe-area-inset-top, 0px)); padding-inline: 12px; }
+    .pill-navbar {
+        position: relative;
+        display: flex;
+        gap: 8px;
+        min-height: 58px;
+        padding: 6px 8px;
+        border-radius: 999px;
+    }
+    .pill-navbar > :first-child { min-width: 0; padding-left: 6px; }
+    .pill-nav-brand { min-height: 44px; gap: 8px; }
+    .pill-nav-brand .brand-name { font-size: 1rem; }
+    .brand-mark-pill { width: 30px; height: 30px; }
+    .brand-logo-img { width: 28px; height: 28px; }
+    .pill-nav-actions { gap: 2px; margin-left: auto; }
+    .pill-navbar .appearance-trigger { width: 44px; height: 44px; }
+    .pill-navbar .pill-nav-actions .appearance-trigger,
+    .pill-navbar .pill-nav-actions .appearance-trigger:hover {
+        padding: 0;
+        border: 0 !important;
+        border-radius: 0;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+    .pill-navbar .appearance-trigger svg, .mobile-nav-toggle svg { width: 24px; height: 24px; }
+    .mobile-nav-toggle { display: inline-flex; flex: 0 0 44px; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; color: var(--app-text); cursor: pointer; }
+    .mobile-nav-toggle:hover { background: color-mix(in srgb, var(--app-text) 10%, transparent); }
+    .mobile-nav-toggle:focus-visible { outline: 2px solid var(--app-accent); outline-offset: 2px; }
+    html:has(.sky-page) .mobile-nav-toggle { color: #f5f9ff; }
+    .pill-nav-links {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-height: calc(100dvh - var(--mobile-header-space) - 20px);
+        overflow-y: auto;
+        gap: 4px;
+        padding: 8px;
+        border: 1px solid rgba(223, 238, 255, .2);
+        border-radius: 24px;
+        background: #162844;
+        box-shadow: inset 0 1px 0 #ffffff12, 0 16px 36px #00000025;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+    .pill-navbar.is-menu-open .pill-nav-links { display: flex; }
+    html[data-theme="light"] .pill-navbar .pill-nav-links { background: #f8fafc; border: 1px solid rgba(255, 255, 255, .4); }
+    html:has(.sky-page) .pill-navbar .pill-nav-links { background: #162844; border-color: #dceeff33; }
+    .pill-nav-links .pill-link {
+        min-width: 0;
+        min-height: 48px;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 12px 16px;
+        border-radius: 16px;
+        font-size: .88rem;
+        line-height: 1.3;
+    }
+    .pill-nav-links .pill-link span { display: block; }
+    .pill-nav-links .pill-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .pill-nav-actions .pill-date-badge { display: none; }
+
+    /* A compact search screen that leaves room for the on-screen keyboard. */
+    .sky-page.dashboard-home { min-height: calc(100svh - var(--mobile-header-space)); }
+    .sky-page .dashboard-home-main {
+        width: min(calc(100% - 32px), 520px);
+        min-width: 0;
+        padding-top: clamp(36px, 8svh, 76px);
+        padding-bottom: 40px;
+    }
+    .sky-page .dashboard-home-copy h1 { font-size: clamp(2.3rem, 11vw, 4.5rem); white-space: normal; }
+    .sky-page .dashboard-search-wrap { width: 100%; max-width: 440px; margin-top: 32px; }
+    .sky-page .dashboard-search { min-height: 56px; gap: 6px; padding: 5px 6px 5px 16px; }
+    .sky-page .dashboard-search input { font-size: 16px; }
+    .sky-page :is(.dashboard-search-button, .dashboard-search-clear) { width: 44px; height: 44px; }
+    .dashboard-suggestions { max-height: min(42dvh, 340px); overflow-y: auto; overscroll-behavior-y: contain; }
+    .dashboard-suggestions button { min-height: 56px; padding: 10px; }
+    .dashboard-suggestions button > span { min-width: 0; overflow-wrap: anywhere; }
+    .dashboard-suggestions button > svg { flex-shrink: 0; }
+    .sky-page .dashboard-home-main.has-suggestions { padding-top: 24px; }
+    .sky-page .dashboard-home-main.has-suggestions .dashboard-home-copy h1 { font-size: 2.25rem; }
+    .sky-ai-link { min-height: 44px; }
+    .sky-page .dashboard-home-footer { padding: 16px 16px calc(76px + env(safe-area-inset-bottom, 0px)); }
+    .sky-motion-toggle { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); min-height: 44px; font-size: .75rem; }
+
+    /* Constrain the card containers; long timelines scroll inside their own panel. */
+    .sky-page.weather-details { padding-inline: 16px; }
+    .sky-page.weather-details :is(.portal-shell, .portal-workspace, .portal-content, .portal-dashboard) { min-width: 0; max-width: 100%; }
+    .sky-page.weather-details .portal-content { padding-top: 8px; }
+    .sky-page .portal-dashboard { gap: 18px; }
+    .sky-page .weather-details-title { position: relative; display: block; padding: 12px 48px 0; text-align: center; }
+    .sky-page .weather-details-title > div { min-width: 0; }
+    .sky-page .weather-details-title h1 { margin: 0; font-size: clamp(1.35rem, 5.5vw, 1.8rem); font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+    .weather-country-name { display: block; margin-top: 4px; font-size: .9rem; font-weight: 400; }
+    .weather-city-separator, .weather-local-time, .weather-back-label, .weather-favourite-label { display: none; }
+    .weather-back-link { position: absolute; left: 0; top: 8px; width: 44px; height: 44px; justify-content: center; }
+    .sky-page .weather-details-title-actions { position: absolute; right: 0; left: auto; top: 8px; width: auto; margin: 0; }
+    .sky-page .weather-details-favourite { width: 44px; height: 44px; min-height: 44px; padding: 0; }
+    .sky-page .weather-details-favourite > svg { width: 19px; height: 19px; }
+    .sky-page .portal-current-main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        min-height: 0;
+        max-width: 360px;
+        margin-inline: auto;
+        padding: 0 0 12px;
+    }
+    .sky-page :is(.portal-current-icon, .portal-temperature > strong, .weather-temp-toggle) { display: none; }
+    .sky-page .portal-temperature { min-width: 0; width: 100%; justify-content: center; align-items: center; }
+    .sky-page .mobile-current-temperature {
+        display: block;
+        max-width: 100%;
+        padding: 0 4px;
+        color: var(--app-text);
+        background: transparent;
+        border: 0;
+        font-size: clamp(4.5rem, 24vw, 7rem);
+        font-weight: 350;
+        letter-spacing: -.07em;
+        line-height: 1.1;
+        cursor: pointer;
+    }
+    .sky-page .portal-condition { align-items: center; margin-top: 0; text-align: center; }
+    .sky-page .portal-condition strong { font-size: 1.1rem; }
+    .sky-page :is(.portal-condition > span, .portal-current-stats, .weather-observation) { display: none; }
+    .mobile-current-summary { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 10px; font-size: clamp(.65rem, 2.6vw, .8rem); font-weight: 500; }
+    .mobile-current-summary > span { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+    .mobile-current-summary svg { flex-shrink: 0; color: var(--app-muted); }
+    .sky-page .portal-current-stats > :nth-child(5) { grid-column-start: auto; }
+    .sky-page .portal-weather-stat { min-width: 0; gap: 8px; padding: 4px 0; align-items: flex-start; }
+    .sky-page .portal-weather-stat > div { min-width: 0; overflow-wrap: anywhere; }
+    .sky-page .portal-weather-stat small { font-size: .72rem; line-height: 1.5; }
+    .sky-page .portal-weather-stat strong { font-size: .86rem; line-height: 1.5; }
+    .weather-observation { margin: 0; font-size: .72rem; line-height: 1.7; overflow-wrap: anywhere; }
+    .sky-page.weather-details .portal-panel { min-width: 0; padding: 18px 16px; border-radius: 20px; }
+    .sky-page.weather-details .portal-current-card { padding: 0; }
+    .sky-page .portal-panel-heading { flex-wrap: wrap; align-items: center; gap: 10px; }
+    .sky-page .portal-panel-heading h3 { font-size: .95rem; line-height: 1.5; }
+    .sky-page :is(.portal-panel-note, .portal-live-badge) { white-space: normal; }
+    :is(.weather-forecast-split, .weather-daylight-split, .weather-daylight-split.is-single) { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    :is(.portal-hourly-list, .weather-history-scroll, .weather-daily-list, .portal-rain-chart) {
+        max-width: 100%;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 2px;
+    }
+    :is(.portal-hour-card, .weather-history-card, .weather-day, .portal-rain-column) { scroll-snap-align: start; }
+    :is(.hourly-range-tabs, .hourly-range-tabs > *) { min-width: 0; }
+    .hourly-range-tabs { flex-wrap: wrap; }
+    .hourly-range-tab { min-height: 44px; padding-inline: 12px; }
+    .weather-day { min-height: 44px; }
+    .weather-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .weather-metric { min-height: 240px; }
+    .weather-metric h3 { flex-wrap: wrap; font-size: .83rem; }
+    .weather-metric-divider { flex-wrap: wrap; gap: 8px; }
+    .moon-phase-visual-col, .moon-phase-metrics-col { min-width: 0; }
+    .moon-phase-img-container { width: clamp(90px, 28vw, 125px); height: clamp(90px, 28vw, 125px); }
+    .moon-phase-time-value { font-size: clamp(1.1rem, 5vw, 1.5rem); }
+    .moon-phase-caption-label { font-size: .85rem; }
+    .aqi-card-main-stat { flex-wrap: wrap; line-height: 1.5; }
+    .aqi-pollen-indicators-row { gap: 8px; }
+    .aqi-pollen-item { min-width: 0; overflow-wrap: anywhere; }
+    .weather-sun-times strong { font-size: clamp(1.15rem, 5vw, 1.6rem); }
+    .portal-insight-summary, .portal-outfit-tip strong { overflow-wrap: anywhere; }
+    .weather-alert-header { flex-wrap: wrap; }
+    .sky-page .portal-footer { padding-inline: 0; padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); line-height: 1.7; }
+
+    /* Keep map controls large enough to tap without covering each other. */
+    .sky-page .weather-location-map { height: 380px !important; }
+    .weather-map-layer-bar { top: auto; bottom: 66px; left: 10px; right: 10px; flex-wrap: wrap; border-radius: 18px; }
+    .weather-map-layer-btn { flex: 1 0 26%; min-height: 44px; justify-content: center; padding: 8px; }
+    .weather-map-layer-status { top: 66px; left: 66px; right: 10px; width: auto; overflow-wrap: anywhere; }
+    .weather-map-cloud-legend { top: 12px; right: 12px; bottom: auto; width: 110px; }
+    .weather-map-floating-chip { bottom: 22px; left: 10px; max-width: calc(100% - 20px) !important; font-size: .7rem; }
+    .weather-map-floating-chip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .weather-location-map .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; }
+
+    /* Saved locations remain readable with long city names and a populated overview. */
+    .favorites-dashboard { min-width: 0; gap: 20px; }
+    .favorites-dashboard-heading { align-items: flex-start; }
+    .favorites-dashboard-heading h1 { font-size: clamp(1.4rem, 5.5vw, 1.9rem); }
+    .favorites-dashboard-heading p { line-height: 1.6; }
+    .favorites-command-bar { flex-direction: row; align-items: center; gap: 8px; }
+    .favorites-add-search { flex: 1; width: auto; min-width: 0; min-height: 52px; }
+    .favorites-add-search input { min-width: 0; font-size: 16px; }
+    .favorites-add-button { flex: 0 0 52px; width: 52px; height: 52px; min-height: 52px; padding: 0; }
+    .favorites-add-button > svg { width: 22px; height: 22px; }
+    .favorites-add-label { display: none; }
+    .favorites-add-suggestions { max-height: 40dvh; overflow-y: auto; }
+    .favorites-add-suggestions button { min-height: 52px; }
+    .favorites-add-suggestions button > span { min-width: 0; overflow-wrap: anywhere; }
+    .favorites-total { display: none; }
+    .favorite-detail-bar-inner { padding: 20px 16px; }
+    .fav-detail-header, .fav-detail-title-row { align-items: flex-start; }
+    :is(.fav-detail-header-left, .fav-detail-header-right) { min-width: 0; max-width: 100%; }
+    .fav-detail-header-left { width: 100%; align-items: center; text-align: center; }
+    .fav-detail-header-left .fav-detail-badge-row { justify-content: center; }
+    .fav-detail-header-left .fav-detail-title-row { width: 100%; flex-direction: column; align-items: center; }
+    .fav-detail-header-left .fav-detail-title,
+    .fav-detail-header-left .fav-detail-condition-chip { justify-content: center; }
+    .fav-detail-header-right { flex-basis: 100%; justify-content: center; }
+    .fav-detail-title { min-width: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+    .fav-detail-title > svg { flex-shrink: 0; }
+    .fav-detail-condition-chip { flex-wrap: wrap; border-radius: 16px; line-height: 1.7; }
+    .fav-detail-city-switch { width: 100%; max-width: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+    .fav-detail-city-chip { flex: 0 0 auto; min-height: 44px; max-width: 100%; padding: 8px 12px; }
+    .fav-detail-city-chip > span:not(.fav-detail-chip-temp) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fav-detail-full-btn { min-height: 44px; justify-content: center; }
+    .fav-detail-header-right .fav-detail-full-btn { width: fit-content; min-height: 40px; padding: 6px 12px; font-size: .72rem; }
+    .fav-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .fav-detail-tile { min-width: 0; padding: 12px; }
+    .fav-detail-tile-header { align-items: flex-start; gap: 6px; line-height: 1.5; }
+    .fav-detail-tile-value, .fav-detail-tile-sub { overflow-wrap: anywhere; }
+    .fav-detail-tile-value { font-size: 1rem; }
+    .fav-detail-empty-box { padding: 20px 0; }
+    .fav-detail-empty-title { font-size: 1.25rem; }
+    .fav-detail-empty-desc { font-size: .85rem; line-height: 1.8; }
+    .favorites-weather-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .favorite-combine-card { min-width: 0; }
+    .fav-combine-card-body { padding: 20px 16px; }
+    .fav-combine-city { padding-inline: 20px; font-size: 1.15rem; overflow-wrap: anywhere; }
+    .fav-combine-temp-row, .fav-combine-temp-info { min-width: 0; }
+    .fav-combine-desc { overflow-wrap: anywhere; }
+    .fav-combine-metrics-grid { gap: 12px; }
+    .fav-combine-metric-header { flex-wrap: wrap; font-size: .78rem; }
+    .fav-combine-heart-btn { width: 44px; height: 44px; }
+
+    /* Chat uses the visible viewport when a mobile keyboard reduces its height. */
+    .ai-page { min-width: 0; min-height: calc(100svh - var(--mobile-header-space)); }
+    .ai-chat-page { height: calc(100dvh - var(--mobile-header-space)); min-height: 0; }
+    .ai-page > main { min-width: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .ai-welcome { justify-content: flex-start; padding-top: 20px; }
+    .ai-welcome-copy h1 { font-size: clamp(1.6rem, 6.5vw, 2rem); line-height: 1.3; }
+    .ai-suggestions { margin-top: 22px; gap: 8px; }
+    .ai-suggestion-row { min-height: 56px; padding: 10px 8px; gap: 10px; font-size: .86rem; }
+    .ai-suggestion-row > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+    :is(.chat-bubble, .ai-response-body, .ai-thought-box) { overflow-wrap: anywhere; min-width: 0; }
+    .chat-bubble { max-width: 90%; padding: 12px 14px; font-size: .9rem; }
+    .ai-meta-bar { flex-wrap: wrap; }
+    .ai-followup-chip { max-width: 100%; min-height: 44px; white-space: normal; text-align: left; }
+    .ai-action-btn, .chat-copy-btn { min-height: 44px; min-width: 44px; }
+    .ai-composer-simple { min-height: 60px; gap: 8px; padding: 6px 8px 6px 14px; border-radius: 24px; }
+    .ai-composer-simple .ai-composer-input { font-size: 16px; }
+    .ai-page:not(.ai-chat-page) { padding: 24px 16px; }
+    .ai-page:not(.ai-chat-page) > section { padding: 24px 20px; }
+
+    .appearance-backdrop { padding: 16px; }
+    .appearance-dialog { width: min(100%, 440px); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 24px 20px; }
+    .appearance-close { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+    .appearance-option { min-width: 0; }
+    .app-shell .about-page-wrapper { padding: 12px 0 48px; }
+    .app-shell .about-mission-heading { overflow-wrap: anywhere; }
+    .app-shell .about-web-ai-link { min-height: 44px; font-size: .75rem; }
+    .app-shell .about-web-qr { gap: 16px; }
+}
+
+@media (max-width: 520px) {
+    .favorites-weather-grid { grid-template-columns: minmax(0, 1fr); }
+    .app-shell .about-web-features { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 380px) {
+    .weather-metrics-grid, .fav-detail-grid { grid-template-columns: minmax(0, 1fr); }
+}

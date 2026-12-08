@@ -1,12 +1,62 @@
-.idea/
+# ─── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
 
-# Backend
+# ─── Editor / IDE ─────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+logs/
+
+# ─── Runtime / temp ───────────────────────────────────────────────────────────
+*.pid
+*.seed
+*.pid.lock
+.tmp/
+tmp/
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  BACKEND  (Node / Express)
+# ══════════════════════════════════════════════════════════════════════════════
 backend/node_modules/
 backend/.env
+backend/.env.*
+!backend/.env.example
 backend/*.local
 backend/logs/
-backend/*.log
+backend/dist/
 
-# Frontend build artifacts
+# ══════════════════════════════════════════════════════════════════════════════
+#  FRONTEND  (Vite / React)
+# ══════════════════════════════════════════════════════════════════════════════
+frontend/node_modules/
+frontend/.env
+frontend/.env.*
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
 frontend/dist/
 frontend/dist-ssr/
+frontend/.vite/
+frontend/coverage/
+frontend/storybook-static/
+
+# ─── Misc ─────────────────────────────────────────────────────────────────────
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache

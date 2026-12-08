@@ -1,160 +1,130 @@
-import { useRef, useEffect } from "react";
+import { useState } from "react";
+import { Droplets, Wind } from "lucide-react";
+import { WiRaindrop } from "react-icons/wi";
+import WeatherConditionIcon from "./WeatherConditionIcon";
+import { formatCardinalDirection } from "../lib/windUtils";
 
-export default function HourlyWeather({ data }) {
-    if (!data?.hours?.length) return null;
+function formatHourTime(hour, timezoneOffset) {
+    if (hour.timestamp) {
+        return new Date((Number(hour.timestamp) + Number(timezoneOffset || 0)) * 1000).toLocaleTimeString("en-US", {
+            timeZone: "UTC",
+            hour: "numeric",
+        });
+    }
+    if (hour.time) {
+        const d = new Date(hour.time);
+        return d.toLocaleTimeString("en-US", { hour: "numeric" });
+    }
+    return "—";
+}
 
-    const hours = data.hours;
-    const CARD_W = 110;
-    const SVG_H = 100;
-    const PAD_Y = 16;
-    const totalW = hours.length * CARD_W;
+function formatHourDay(hour, timezoneOffset) {
+    if (hour.timestamp) {
+        return new Date((Number(hour.timestamp) + Number(timezoneOffset || 0)) * 1000).toLocaleDateString("en-US", {
+            timeZone: "UTC",
+            weekday: "short",
+        });
+    }
+    if (hour.time) {
+        const d = new Date(hour.time);
+        return d.toLocaleDateString("en-US", { weekday: "short" });
+    }
+    return "";
+}
 
-    const temps = hours.map((h) => h.temp);
-    const minT = Math.min(...temps);
-    const maxT = Math.max(...temps);
-    const range = maxT - minT || 1;
+export default function HourlyWeather({ data, timezoneOffset = 0, unit = "C" }) {
+    const allHours = data?.hours || [];
+    const [range, setRange] = useState("24h");
 
-    const getX = (i) => i * CARD_W + CARD_W / 2;
-    const getY = (t) => PAD_Y + ((maxT - t) / range) * (SVG_H - PAD_Y * 2);
+    if (!allHours.length) return null;
 
-    const fmtTime = (dtTxt) =>
-        new Date(dtTxt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
-
-    // Build filled-area polygon points
-    const linePoints = hours.map((h, i) => `${getX(i)},${getY(h.temp)}`).join(" ");
-    const fillPoints = [
-        `${getX(0)},${SVG_H}`,
-        linePoints,
-        `${getX(hours.length - 1)},${SVG_H}`,
-    ].join(" ");
-
-    // Measure polyline length so we can animate stroke-dashoffset
-    const polylineRef = useRef(null);
-    const lineLen = useRef(2000);
-    useEffect(() => {
-        if (polylineRef.current) {
-            lineLen.current = polylineRef.current.getTotalLength?.() ?? 2000;
-            polylineRef.current.style.setProperty("--dash-total", lineLen.current);
-            polylineRef.current.style.strokeDasharray = lineLen.current;
-            polylineRef.current.style.strokeDashoffset = lineLen.current;
-            // Trigger reflow so the animation plays from the start every render
-            void polylineRef.current.getBoundingClientRect();
-            polylineRef.current.classList.add("animate-svgDraw");
-        }
-    });
+    // Filter hours based on selected range
+    const limit = range === "24h" ? 24 : range === "48h" ? 48 : 240;
+    const displayedHours = allHours.slice(0, limit);
 
     return (
-        <div className="animate-scaleIn rounded-2xl bg-zinc-900 border border-white/10 p-7">
-            <h3 className="text-base font-semibold text-zinc-300 mb-5">Hourly Weather</h3>
+        <section className="portal-panel portal-hourly-panel" aria-label="Hourly weather forecast">
+            <div className="portal-panel-heading">
+                <div>
+                    <span className="portal-section-label">Hourly Timeline</span>
+                    <h3>Hourly Forecast</h3>
+                </div>
 
-            <div className="overflow-x-auto">
-                <div style={{ width: totalW, minWidth: totalW }} className="relative select-none">
-
-                    {/* ── Row 1: weather icons ── */}
-                    <div className="flex">
-                        {hours.map((h, i) => (
-                            <div
-                                key={i}
-                                style={{ width: CARD_W, animationDelay: `${i * 35}ms` }}
-                                className="animate-fadeSlideUp flex justify-center pb-1"
+                <div className="flex items-center gap-2">
+                    {/* Range Tabs (24h / 48h / 240h) */}
+                    <div className="hourly-range-tabs" role="tablist" aria-label="Forecast range">
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={range === "24h"}
+                            className={`hourly-range-tab ${range === "24h" ? "is-active" : ""}`}
+                            onClick={() => setRange("24h")}
+                        >
+                            24h
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={range === "48h"}
+                            className={`hourly-range-tab ${range === "48h" ? "is-active" : ""}`}
+                            onClick={() => setRange("48h")}
+                        >
+                            48h
+                        </button>
+                        {allHours.length > 48 && (
+                            <button
+                                type="button"
+                                role="tab"
+                                aria-selected={range === "240h"}
+                                className={`hourly-range-tab ${range === "240h" ? "is-active" : ""}`}
+                                onClick={() => setRange("240h")}
                             >
-                                <img
-                                    src={`https://openweathermap.org/img/wn/${h.icon}.png`}
-                                    alt={h.description}
-                                    className="h-12 w-12 transition-transform duration-300 hover:scale-110"
-                                />
-                            </div>
-                        ))}
+                                240h (10d)
+                            </button>
+                        )}
                     </div>
-
-                    {/* ── Row 2: temperatures ── */}
-                    <div className="flex">
-                        {hours.map((h, i) => (
-                            <div
-                                key={i}
-                                style={{ width: CARD_W, animationDelay: `${i * 35 + 80}ms` }}
-                                className="animate-fadeSlideUp flex justify-center"
-                            >
-                                <span className="text-base font-bold text-white">{Math.round(h.temp)}°</span>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* ── Row 3: SVG line chart ── */}
-                    <svg
-                        width={totalW}
-                        height={SVG_H}
-                        style={{ display: "block", overflow: "visible" }}
-                    >
-                        <defs>
-                            <linearGradient id="hGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="white" stopOpacity="0.12" />
-                                <stop offset="100%" stopColor="white" stopOpacity="0" />
-                            </linearGradient>
-                        </defs>
-
-                        {/* gradient fill — fades in with the card */}
-                        <polygon points={fillPoints} fill="url(#hGrad)" style={{ opacity: 0, animation: "fadeSlideUp 0.8s 0.6s both" }} />
-
-                        {/* temperature line — draws itself on */}
-                        <polyline
-                            ref={polylineRef}
-                            points={linePoints}
-                            fill="none"
-                            stroke="white"
-                            strokeWidth="1.5"
-                            strokeLinejoin="round"
-                            strokeLinecap="round"
-                        />
-
-                        {/* dot markers — staggered fade in */}
-                        {hours.map((h, i) => (
-                            <circle
-                                key={i}
-                                cx={getX(i)}
-                                cy={getY(h.temp)}
-                                r="3.5"
-                                fill="#18181b"
-                                stroke="white"
-                                strokeWidth="1.5"
-                                style={{
-                                    opacity: 0,
-                                    animation: `fadeSlideUp 0.4s cubic-bezier(0.22,1,0.36,1) ${i * 35 + 900}ms both`,
-                                }}
-                            />
-                        ))}
-                    </svg>
-
-                    {/* ── Row 4: humidity ── */}
-                    <div className="flex mt-1">
-                        {hours.map((h, i) => (
-                            <div
-                                key={i}
-                                style={{ width: CARD_W, animationDelay: `${i * 35 + 160}ms` }}
-                                className="animate-fadeSlideUp flex justify-center"
-                            >
-                                <span className="text-[13px] text-zinc-400">
-                                    {i === 0 ? "" : "💧"}{h.humidity}%
-                                </span>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* ── Row 5: time labels ── */}
-                    <div className="flex mt-1">
-                        {hours.map((h, i) => (
-                            <div
-                                key={i}
-                                style={{ width: CARD_W, animationDelay: `${i * 35 + 200}ms` }}
-                                className="animate-fadeSlideUp flex justify-center"
-                            >
-                                <span className="text-[13px] text-zinc-600">{fmtTime(h.time)}</span>
-                            </div>
-                        ))}
-                    </div>
-
                 </div>
             </div>
-        </div>
+
+            <div className="portal-hourly-list weather-history-scroll" aria-label="Scroll hourly forecast" tabIndex={0}>
+                {displayedHours.map((hour, index) => {
+                    const temp = unit === "F"
+                        ? (hour.temp_f ?? Math.round(Number(hour.temp) * 9 / 5 + 32))
+                        : Math.round(Number(hour.temp));
+
+                    return (
+                        <article key={hour.timestamp || hour.time || index} className="portal-hour-card weather-history-card">
+                            <span className="weather-history-day">
+                                {formatHourDay(hour, timezoneOffset)}
+                            </span>
+                            <time className="weather-history-time">
+                                {formatHourTime(hour, timezoneOffset)}
+                            </time>
+
+                            <WeatherConditionIcon weather={hour} className="weather-history-icon" />
+
+                            <strong className="weather-history-temp">{temp}°</strong>
+                            <span className="weather-history-desc truncate" title={hour.description}>
+                                {hour.description}
+                            </span>
+
+                            <div className="weather-history-meta">
+                                <span title="Chance of precipitation" className={hour.precipitation_probability > 30 ? "text-sky-300 font-medium" : ""}>
+                                    <WiRaindrop size={14} className="weather-rain-icon" aria-hidden="true" /> {hour.precipitation_probability}%
+                                </span>
+                                <span title="Humidity">
+                                    <Droplets size={11} /> {Math.round(hour.humidity)}%
+                                </span>
+                                {Number(hour.wind_speed_kmh) > 0 && (
+                                    <span title="Wind speed">
+                                        <Wind size={11} /> {Math.round(hour.wind_speed_kmh)} <small>{formatCardinalDirection(hour.wind_cardinal || hour.wind_deg) || "km/h"}</small>
+                                    </span>
+                                )}
+                            </div>
+                        </article>
+                    );
+                })}
+            </div>
+        </section>
     );
 }

@@ -1,25 +1,21 @@
 import { useLocation } from "react-router-dom";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 export default function PageTransition({ children }) {
     const location = useLocation();
-    const barRef = useRef(null);
+    const routeKey = `${location.pathname}${location.search}`;
 
-    // Show the top progress bar on every route change
     useEffect(() => {
-        const bar = document.createElement("div");
-        bar.className = "nav-progress";
-        document.body.appendChild(bar);
-
-        // Remove after animation finishes
-        const timer = setTimeout(() => bar.remove(), 750);
-        return () => { clearTimeout(timer); bar.remove(); };
-    }, [location.pathname]);
+        // Smoothly scroll to top on page navigation
+        window.scrollTo({ top: 0, behavior: "instant" });
+    }, [routeKey]);
 
     return (
-        // key forces React to remount (restart animation) on every route change
-        <div key={location.pathname} className="page-enter">
-            {children}
-        </div>
+        <>
+            <div key={`progress-${routeKey}`} className="nav-progress-bar" role="progressbar" aria-hidden="true" />
+            <div key={routeKey} className="page-enter flex-1 flex flex-col w-full">
+                {children}
+            </div>
+        </>
     );
 }
